@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Charming North Asheville Rental – 3 Bed / 2 Bath</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f5f5f4;
+      --bg-card: #ffffff;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --radius-lg: 18px;
+      --shadow-soft: 0 14px 40px rgba(15, 23, 42, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #e5e7eb 0, #f5f5f4 40%, #e5e7eb 100%);
+      color: var(--text-main);
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 22px 16px 40px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 16px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 20% 0, #fee2e2, #fb7185);
+      box-shadow: 0 6px 14px rgba(248, 113, 113, 0.5);
+    }
+
+    .brand-text {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      color: #374151;
+    }
+
+    .header-badge {
+      font-size: 0.8rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+      white-space: nowrap;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 26px;
+      margin-bottom: 28px;
+      margin-top: 16px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 3.1vw, 2.4rem);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .hero-title span {
+      color: #b91c1c;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 16px;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 0.78rem;
+      color: #4b5563;
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #1d4ed8;
+      font-size: 0.8rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.88rem;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease,
+        background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #2563eb, #1d4ed8);
+      color: #f9fafb;
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px rgba(37, 99, 235, 0.55);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.9);
+      color: #374151;
+      border: 1px solid #e5e7eb;
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-1px);
+      background: #f3f4f6;
+      box-shadow: 0 8px 24px rgba(148, 163, 184, 0.4);
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border-radius: 22px;
+      border: 1px solid #e5e7eb;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 260px;
+    }
+
+    .hero-photo {
+      height: 150px;
+      background-image: linear-gradient(
+          120deg,
+          rgba(15, 23, 42, 0.15),
+          rgba(148, 163, 184, 0.35)
+        ),
+        url("https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=1200");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-info {
+      padding: 14px 16px 16px;
+      display: grid;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .hero-info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .small-stat {
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      min-width: 90px;
+    }
+
+    .small-stat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #6b7280;
+      margin-bottom: 2px;
+    }
+
+    .small-stat-value {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .section-subtitle {
+      font-size: 0.82rem;
+      color: #6b7280;
+    }
+
+    .section-body {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-top: 6px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      padding: 12px 12px 13px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 10px 28px rgba(148, 163, 184, 0.25);
+      font-size: 0.9rem;
+    }
+
+    .feature-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+
+    .feature-text {
+      font-size: 0.86rem;
+      color: #4b5563;
+    }
+
+    .feature-list {
+      margin-top: 6px;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: #4b5563;
+    }
+
+    .feature-list li {
+      margin-bottom: 2px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .soft-pill {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      border: 1px solid #e5e7eb;
+      padding: 12px;
+      box-shadow: 0 10px 24px rgba(148, 163, 184, 0.2);
+      font-size: 0.9rem;
+    }
+
+    .box h3 {
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+
+    .box p {
+      color: #4b5563;
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+
+    .map-placeholder {
+      height: 180px;
+      border-radius: 12px;
+      border: 1px dashed #d1d5db;
+      background: repeating-linear-gradient(
+        -45deg,
+        #f9fafb,
+        #f9fafb 6px,
+        #eef2ff 6px,
+        #eef2ff 12px
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6b7280;
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    form {
+      display: grid;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    label {
+      font-size: 0.82rem;
+      color: #374151;
+      margin-bottom: 2px;
+      display: block;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 8px 9px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      font-size: 0.88rem;
+      outline: none;
+      background: #f9fafb;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.3);
+      background: #ffffff;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .disclaimer {
+      font-size: 0.78rem;
+      color: #6b7280;
+      margin-top: 8px;
+    }
+
+    footer {
+      margin-top: 26px;
+      padding-top: 10px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 0.8rem;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-right {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-right a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .footer-right a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-card {
+        max-width: 420px;
+        justify-self: center;
+      }
+      .features-grid,
+      .layout-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .page {
+        padding-inline: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <div class="brand-icon"></div>
+        <div class="brand-text">North Asheville Rental</div>
+      </div>
+      <div class="header-badge">Now Available – Inquire Below</div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div>
+        <h1 class="hero-title">
+          Charming <span>North Asheville</span> 3 Bed / 2 Bath Home for Rent
+        </h1>
+        <p class="hero-subtitle">
+          Tucked into a quiet neighborhood in North Asheville, this warm and welcoming
+          home offers space to breathe with an approximately one-acre yard, a wooded backdrop,
+          and easy access to everything you love about Asheville.
+        </p>
+
+        <div class="hero-highlights">
+          <div class="pill"><span class="dot"></span> 3 Bedrooms · 2 Bathrooms</div>
+          <div class="pill">~1 Acre Yard with Woods</div>
+        </div>
+
+        <div class="tags">
+          <span class="tag">North Asheville, NC</span>
+          <span class="tag">Near Beaver Lake</span>
+          <span class="tag">Close to Downtown</span>
+          <span class="tag">Quiet Neighborhood</span>
+          <span class="tag">Partially Fenced Yard</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Schedule a Viewing</a>
+          <a href="#details" class="btn-ghost">View Full Details</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-photo"></div>
+        <div class="hero-info">
+          <div class="hero-info-row">
+            <div class="small-stat">
+              <div class="small-stat-label">Bedrooms</div>
+              <div class="small-stat-value">3</div>
+            </div>
+            <div class="small-stat">
+              <div class="small-stat-label">Bathrooms</div>
+              <div class="small-stat-value">2</div>
+            </div>
+            <div class="small-stat">
+              <div class="small-stat-label">Lot Size</div>
+              <div class="small-stat-value">~1 Acre</div>
+            </div>
+          </div>
+
+          <div class="hero-info-row">
+            <div class="small-stat">
+              <div class="small-stat-label">Outdoor Space</div>
+              <div class="small-stat-value">Partially Fenced</div>
+            </div>
+            <div class="small-stat">
+              <div class="small-stat-label">Neighborhood</div>
+              <div class="small-stat-value">Quiet & Residential</div>
+            </div>
+          </div>
+
+          <p style="font-size: 0.84rem; color: #4b5563;">
+            Minutes to Beaver Lake, downtown Asheville, and multiple grocery stores —
+            enjoy the convenience of city amenities with the feel of a tucked-away retreat.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- DETAILS -->
+    <section class="section" id="details">
+      <div class="section-header">
+        <h2 class="section-title">Home Details</h2>
+        <p class="section-subtitle">Charming, practical, and ready to live in.</p>
+      </div>
+
+      <div class="section-body">
+        This inviting home blends comfort and convenience. With three true bedrooms,
+        two full bathrooms, and a generous yard that rolls gently into the woods,
+        it’s an ideal setting for anyone who wants a little extra breathing room
+        while staying close to all that North Asheville has to offer.
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <h3 class="feature-title">Interior Features</h3>
+          <p class="feature-text">
+            A simple, functional layout with warm natural light and cozy common areas.
+          </p>
+          <ul class="feature-list">
+            <li>3 comfortable bedrooms</li>
+            <li>2 full bathrooms</li>
+            <li>Easy main-level living</li>
+            <li>Inviting living and dining spaces</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <h3 class="feature-title">Outdoor Space</h3>
+          <p class="feature-text">
+            Enjoy a yard you can truly use – plenty of space without feeling high-maintenance.
+          </p>
+          <ul class="feature-list">
+            <li>Approx. 1-acre lot</li>
+            <li>Wooded backdrop for privacy</li>
+            <li>Partially fenced yard (great for pets or play)</li>
+            <li>Quiet, tree-lined neighborhood feel</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <h3 class="feature-title">Location Highlights</h3>
+          <p class="feature-text">
+            North Asheville convenience with quick access to daily errands and local favorites.
+          </p>
+          <ul class="feature-list">
+            <li>Minutes to Beaver Lake for walks & kayaking</li>
+            <li>Short drive to downtown Asheville</li>
+            <li>Close to four grocery stores</li>
+            <li>Near coffee shops, restaurants & parks</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <h3 class="feature-title">Lifestyle</h3>
+          <p class="feature-text">
+            A comfortable, low-key home base in one of Asheville’s most desirable areas.
+          </p>
+          <div class="pill-row">
+            <span class="soft-pill">Quiet neighborhood</span>
+            <span class="soft-pill">Nature nearby</span>
+            <span class="soft-pill">Easy commutes</span>
+            <span class="soft-pill">Convenient amenities</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- AREA & MAP -->
+    <section class="section" id="area">
+      <div class="section-header">
+        <h2 class="section-title">North Asheville & Nearby Amenities</h2>
+        <p class="section-subtitle">All the essentials within easy reach.</p>
+      </div>
+
+      <div class="layout-grid">
+        <div class="box">
+          <h3>Close to It All</h3>
+          <p>
+            Nestled in North Asheville, this home sits just moments from Beaver Lake, where you can enjoy
+            peaceful walks, birdwatching, and time on the water. Downtown Asheville is an easy drive away,
+            putting dining, music, and culture at your fingertips.
+          </p>
+          <ul class="feature-list">
+            <li>Beaver Lake – nearby for daily walks or weekend outings</li>
+            <li>Downtown Asheville – quick access to restaurants & events</li>
+            <li>Four grocery stores within a short drive</li>
+            <li>Quiet, established neighborhood with minimal through-traffic</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h3>Approximate Location</h3>
+          <div class="map-placeholder">
+            Map placeholder – you can embed a Google Map here using an iframe
+            once you have the exact address.
+          </div>
+          <!-- Example (replace YOUR_EMBED_URL with the actual Google Maps embed URL)
+          <iframe
+            src="YOUR_EMBED_URL"
+            width="100%"
+            height="180"
+            style="border:0; margin-top:8px; border-radius:12px;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="section-header">
+        <h2 class="section-title">Interested in Renting?</h2>
+        <p class="section-subtitle">Reach out for details or to schedule a visit.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="box">
+          <h3>Get in Touch</h3>
+          <p>
+            Use the form below or contact us directly to learn more about the rental terms,
+            schedule a tour, or ask any questions about the home and neighborhood.
+          </p>
+
+          <form>
+            <div>
+              <label for="name">Name</label>
+              <input id="name" type="text" placeholder="Your full name" />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" type="tel" placeholder="(555) 555-5555" />
+            </div>
+            <div>
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="Tell us a bit about your timing and any questions you have."></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Send Inquiry</button>
+          </form>
+
+          <p class="disclaimer">
+            Note: This sample form is for display only. To make it functional, connect it to an email
+            service, form handler, or your website platform’s form tools.
+          </p>
+        </div>
+
+        <div class="box">
+          <h3>Rental Snapshot</h3>
+          <ul class="feature-list">
+            <li>Location: North Asheville, NC</li>
+            <li>Beds/Baths: 3 bed / 2 bath</li>
+            <li>Lot: Approx. 1 acre with woods</li>
+            <li>Yard: Partially fenced, quiet setting</li>
+            <li>Nearby: Beaver Lake, downtown, four grocery stores</li>
+          </ul>
+          <div class="pill-row" style="margin-top:10px;">
+            <span class="soft-pill">Residential street</span>
+            <span class="soft-pill">Mature trees</span>
+            <span class="soft-pill">Convenient yet tucked away</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© <span id="year"></span> North Asheville Rental. All rights reserved.</span>
+      <div class="footer-right">
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
